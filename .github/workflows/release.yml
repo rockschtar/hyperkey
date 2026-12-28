@@ -1,9 +1,9 @@
 name: Release
 
-# Push a tag such as v0.1.0 to publish the packages.
+# Push a tag such as 0.1.0 to publish the packages.
 on:
   push:
-    tags: ["v*"]
+    tags: ["[0-9]+.[0-9]+.[0-9]+"]
 
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
       - name: Tag must match the version in Cargo.toml
         run: |
           version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)
-          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+          if [ "$GITHUB_REF_NAME" != "$version" ]; then
             echo "::error::Tag $GITHUB_REF_NAME does not match version $version in Cargo.toml"
             exit 1
           fi

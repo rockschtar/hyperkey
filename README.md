@@ -61,8 +61,8 @@ running. This gives the keyboard back after 20 seconds:
 Set the new version in `Cargo.toml`, run `cargo check` to update `Cargo.lock`,
 and commit both. Then push a matching tag:
 
-    git tag v0.2.0
-    git push origin v0.2.0
+    git tag 0.2.0
+    git push origin 0.2.0
 
 GitHub Actions runs all checks and publishes the packages with checksums. To
 verify where a downloaded package was built:
