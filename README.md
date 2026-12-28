@@ -14,7 +14,14 @@ The app is available in English and German.
 
 ## Install
 
-Download the package from the
+On Fedora, install it from
+[COPR](https://copr.fedorainfracloud.org/coprs/rockschtar/hyperkey/) to get
+updates together with the system:
+
+    sudo dnf copr enable rockschtar/hyperkey
+    sudo dnf install hyperkey
+
+Or download the package from the
 [latest release](https://github.com/rockschtar/hyperkey/releases/latest). There
 are packages for x86-64, for Fedora 44 and later, and Ubuntu 24.04 or Debian 13
 and later:
@@ -79,7 +86,8 @@ and commit both. Then push a matching tag:
     git tag 0.2.0
     git push origin 0.2.0
 
-GitHub Actions runs all checks and publishes the packages with checksums. The
+GitHub Actions runs all checks, publishes the packages with checksums and starts
+the COPR build, which uses `packaging/hyperkey.spec`. The
 release notes come from the commit messages, which must follow
 [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). To
 verify where a downloaded package was built:
