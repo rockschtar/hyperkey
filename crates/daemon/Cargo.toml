@@ -1,0 +1,9 @@
+[package]
+name = "hyperkey-daemon"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+hyperkey-core = { path = "../core" }
+evdev = "0.13.2"
+libc = "0.2"
