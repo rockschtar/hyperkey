@@ -87,3 +87,23 @@ jobs:
           path: dist/*.${{ matrix.format }}
           if-no-files-found: error
           retention-days: 14
+
+  copr:
+    name: Source package for COPR
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container: fedora:45
+    steps:
+      - name: Install tools
+        run: dnf -y install git cargo rpm-build 'dnf-command(builddep)'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the source package from this commit
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          packaging/srpm.sh /tmp/srpm HEAD
+      - name: Build and test the package
+        run: |
+          dnf -y builddep /tmp/srpm/*.src.rpm
+          rpmbuild --rebuild /tmp/srpm/*.src.rpm
