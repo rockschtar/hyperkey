@@ -10,7 +10,7 @@ Turns a key (Caps Lock by default) into a hyper key on Linux:
 It works below the desktop. Tested on GNOME with Wayland, but it should also
 work with X11, other desktops and the text console.
 
-The app's interface is currently in German only.
+The app is available in English and German.
 
 ## Install
 
@@ -22,11 +22,10 @@ and later:
     sudo dnf install ./hyperkey-*.rpm
     sudo apt install ./hyperkey_*.deb
 
-Then start **Hyperkey** from the app menu, choose a key and click “Aktivieren”
-(enable). Your keyboard is not changed before that.
+Then start **Hyperkey** from the app menu, choose a key and click **Enable**. Your keyboard is not changed before that.
 
 **Emergency exit, at any time:** Left Ctrl + Space + Escape stops the service.
-“Übernehmen” (apply) in the app starts it again, and so does a reboot.
+**Apply** in the app starts it again, and so does a reboot.
 
 ## Build the packages
 
@@ -55,6 +54,22 @@ running. This gives the keyboard back after 20 seconds:
 - `crates/daemon`: reads `/dev/input`, writes to `/dev/uinput`, runs as root
 - `crates/ui`: GTK4/libadwaita app, runs without root
 - `packaging`: service, menu entry, polkit policy and package builds
+- `po`: translations
+
+## Translate
+
+Translations use gettext. To add a language, for example French:
+
+    msginit --input=po/hyperkey.pot --locale=fr --output=po/fr.po
+    echo fr >> po/LINGUAS
+
+Fill in `po/fr.po`, for example with Poedit. To see the result, close the app
+and run:
+
+    po/compile.sh target
+    LANGUAGE=fr cargo run -p hyperkey
+
+After changing texts in the code, run `po/update.sh`.
 
 ## Release
 
@@ -74,7 +89,7 @@ verify where a downloaded package was built:
 - `journalctl -u hyperkey`
 - Keyboard unusable at the login screen: in the GRUB menu, append
   `systemd.mask=hyperkey.service` to the kernel command line, then click
-  “Deaktivieren” (disable) in the app.
+  **Disable** in the app.
 - `sudo hyperkey-daemon devices` shows which devices are used. Devices with
   mouse axes are skipped. If a keyboard is missing, add its exact name, and the
   names of all other keyboards you want to use, to `devices = ["…"]` in

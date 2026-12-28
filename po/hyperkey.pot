@@ -1,0 +1,203 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the hyperkey package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: hyperkey\n"
+"Report-Msgid-Bugs-To: https://github.com/rockschtar/hyperkey/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: crates/core/src/keys.rs
+msgid "Caps Lock"
+msgstr ""
+
+#: crates/core/src/keys.rs
+msgid "Right Ctrl"
+msgstr ""
+
+#: crates/core/src/keys.rs
+msgid "Right Alt (AltGr)"
+msgstr ""
+
+#: crates/core/src/keys.rs
+msgid "Right Super"
+msgstr ""
+
+#: crates/core/src/keys.rs
+msgid "Right Shift"
+msgstr ""
+
+#: crates/core/src/keys.rs
+msgid "Menu"
+msgstr ""
+
+#: crates/core/src/keys.rs
+msgid "Scroll Lock"
+msgstr ""
+
+#: crates/core/src/keys.rs
+msgid "Pause"
+msgstr ""
+
+#: crates/core/src/keys.rs
+msgid "Insert"
+msgstr ""
+
+#: crates/core/src/keys.rs
+msgid "F13"
+msgstr ""
+
+#: crates/core/src/keys.rs
+msgid "Escape"
+msgstr ""
+
+#: crates/core/src/keys.rs
+msgid "Backspace"
+msgstr ""
+
+#: crates/core/src/keys.rs
+msgid "Tab"
+msgstr ""
+
+#: crates/core/src/keys.rs
+msgid "Nothing"
+msgstr ""
+
+#: crates/core/src/keys.rs
+msgid "Ctrl"
+msgstr ""
+
+#: crates/core/src/keys.rs
+msgid "Alt"
+msgstr ""
+
+#: crates/core/src/keys.rs
+msgid "Shift"
+msgstr ""
+
+#: crates/core/src/keys.rs
+msgid "Super"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "Background service"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "Hyper key"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "Tapping it sends"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "Longest tap (ms)"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "Pressing it longer does not count as a tap"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "Key"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "Holding it sends"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "Apply"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "Disable"
+msgstr ""
+
+#: crates/ui/src/main.rs
+#, rust-format
+msgid "Invalid configuration, showing defaults: {error}"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "hyperkey-daemon was not found"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "Cancelled"
+msgstr ""
+
+#: crates/ui/src/main.rs
+#, rust-format
+msgid "Failed: {error}"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "Active"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "Error, for details run: journalctl -u hyperkey"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "Starting…"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "Service not installed"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "Stopped, starts at the next boot"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "Off"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "Enable"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "Choose at least one modifier"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "The hyper key is on"
+msgstr ""
+
+#: crates/ui/src/main.rs
+msgid "The hyper key is off"
+msgstr ""
+
+#: packaging/io.github.rockschtar.hyperkey.desktop
+msgid "Hyperkey"
+msgstr ""
+
+#: packaging/io.github.rockschtar.hyperkey.desktop
+msgid "Turn Caps Lock or another key into a hyper key"
+msgstr ""
+
+#: packaging/io.github.rockschtar.hyperkey.desktop
+msgid "keyboard;hyper;caps lock;shortcut;"
+msgstr ""
+
+#: packaging/io.github.rockschtar.hyperkey.policy
+msgid "Configure the Hyperkey service"
+msgstr ""
+
+#: packaging/io.github.rockschtar.hyperkey.policy
+msgid "Authentication is required to change the Hyperkey service"
+msgstr ""

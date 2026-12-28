@@ -9,9 +9,11 @@ if [ "${3:-}" != --inside ]; then
     cd "$(dirname "$0")/.."
     echo "== $image"
     exec docker run --rm --security-opt label=disable -v "$PWD/dist:/dist:ro" \
-        -v "$PWD/packaging/test.sh:/test.sh:ro" "$image" sh /test.sh "$format" "$image" --inside
+        -v "$PWD/packaging/test.sh:/test.sh:ro" "$image" sh /test.sh "$format" "$image" --inside \
+        "$(tr '\n' ' ' <po/LINGUAS)"
 fi
 
+languages=${4:?}
 fail() { echo "FAILED: $*" >&2; cat /tmp/log >&2; exit 1; }
 quiet() { "$@" >/tmp/log 2>&1 || fail "$*"; }
 called() { grep -qx -- "$1" /tmp/calls || fail "expected: systemctl $1"; }
@@ -21,11 +23,14 @@ export DEBIAN_FRONTEND=noninteractive
 if [ "$format" = rpm ]; then
     install() { quiet dnf -y install /dist/*.rpm; }
     reinstall() { quiet dnf -y reinstall /dist/*.rpm; }
+    # Asks the package, as minimal images do not install translations.
+    files() { rpm -qlp /dist/*.rpm; }
     remove() { quiet dnf -y remove --no-autoremove hyperkey; }
 else
     quiet apt-get update
     install() { quiet apt-get install -y --no-install-recommends /dist/*.deb; }
     reinstall() { quiet apt-get install -y --reinstall /dist/*.deb; }
+    files() { dpkg-deb -c /dist/*.deb; }
     remove() { quiet apt-get remove -y hyperkey; }
 fi
 
@@ -38,6 +43,10 @@ done
 quiet hyperkey-daemon devices
 quiet systemd-analyze verify /usr/lib/systemd/system/hyperkey.service
 quiet command -v pkexec
+for lang in $languages; do
+    files | grep -q "/usr/share/locale/$lang/LC_MESSAGES/hyperkey.mo" ||
+        fail "missing translation for $lang"
+done
 echo "ok: installed programs start"
 
 remove

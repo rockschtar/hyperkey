@@ -40,6 +40,24 @@ jobs:
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked
 
+  translations:
+    name: Translations
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    # Ubuntu's gettext cannot read Rust yet.
+    container: fedora:45
+    steps:
+      - name: Install tools
+        run: dnf -y install git gettext polkit-devel
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Texts in the code and in po/ must match (fix with po/update.sh)
+        run: |
+          po/update.sh
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git diff --exit-code
+
   package:
     name: Package (${{ matrix.format }})
     runs-on: ubuntu-24.04

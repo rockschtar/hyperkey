@@ -19,34 +19,40 @@ pub const RIGHTMETA: u16 = 126;
 pub const MENU: u16 = 127;
 pub const F13: u16 = 183;
 
+/// Marks a text for translation without translating it: xgettext collects it,
+/// and the UI looks it up when showing it.
+const fn n_(text: &'static str) -> &'static str {
+    text
+}
+
 /// Keys that may act as the hyper key: config name, code, label.
 pub const TRIGGERS: &[(&str, u16, &str)] = &[
-    ("capslock", CAPSLOCK, "Feststelltaste (Caps Lock)"),
-    ("rightctrl", RIGHTCTRL, "Strg rechts"),
-    ("rightalt", RIGHTALT, "Alt rechts (AltGr)"),
-    ("rightmeta", RIGHTMETA, "Super rechts"),
-    ("rightshift", RIGHTSHIFT, "Umschalt rechts"),
-    ("menu", MENU, "Menü"),
-    ("scrolllock", SCROLLLOCK, "Rollen"),
-    ("pause", PAUSE, "Pause"),
-    ("insert", INSERT, "Einfügen"),
-    ("f13", F13, "F13"),
+    ("capslock", CAPSLOCK, n_("Caps Lock")),
+    ("rightctrl", RIGHTCTRL, n_("Right Ctrl")),
+    ("rightalt", RIGHTALT, n_("Right Alt (AltGr)")),
+    ("rightmeta", RIGHTMETA, n_("Right Super")),
+    ("rightshift", RIGHTSHIFT, n_("Right Shift")),
+    ("menu", MENU, n_("Menu")),
+    ("scrolllock", SCROLLLOCK, n_("Scroll Lock")),
+    ("pause", PAUSE, n_("Pause")),
+    ("insert", INSERT, n_("Insert")),
+    ("f13", F13, n_("F13")),
 ];
 
 /// What a short tap may send. Code 0 means nothing.
 pub const TAPS: &[(&str, u16, &str)] = &[
-    ("escape", ESC, "Escape"),
-    ("capslock", CAPSLOCK, "Feststelltaste (Caps Lock)"),
-    ("backspace", BACKSPACE, "Rücktaste"),
-    ("tab", TAB, "Tab"),
-    ("none", 0, "Nichts"),
+    ("escape", ESC, n_("Escape")),
+    ("capslock", CAPSLOCK, n_("Caps Lock")),
+    ("backspace", BACKSPACE, n_("Backspace")),
+    ("tab", TAB, n_("Tab")),
+    ("none", 0, n_("Nothing")),
 ];
 
 pub const MODIFIERS: &[(&str, u16, &str)] = &[
-    ("ctrl", LEFTCTRL, "Strg"),
-    ("alt", LEFTALT, "Alt"),
-    ("shift", LEFTSHIFT, "Umschalt"),
-    ("super", LEFTMETA, "Super"),
+    ("ctrl", LEFTCTRL, n_("Ctrl")),
+    ("alt", LEFTALT, n_("Alt")),
+    ("shift", LEFTSHIFT, n_("Shift")),
+    ("super", LEFTMETA, n_("Super")),
 ];
 
 pub fn code(table: &[(&str, u16, &str)], name: &str) -> Option<u16> {

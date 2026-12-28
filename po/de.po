@@ -1,0 +1,200 @@
+# German translation of Hyperkey.
+# This file is distributed under the same license as the hyperkey package.
+msgid ""
+msgstr ""
+"Project-Id-Version: hyperkey\n"
+"Report-Msgid-Bugs-To: https://github.com/rockschtar/hyperkey/issues\n"
+"PO-Revision-Date: 2026-12-28 18:00+0100\n"
+"Last-Translator: rockschtar <87191+rockschtar@users.noreply.github.com>\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: crates/core/src/keys.rs
+msgid "Caps Lock"
+msgstr "Feststelltaste (Caps Lock)"
+
+#: crates/core/src/keys.rs
+msgid "Right Ctrl"
+msgstr "Strg rechts"
+
+#: crates/core/src/keys.rs
+msgid "Right Alt (AltGr)"
+msgstr "Alt rechts (AltGr)"
+
+#: crates/core/src/keys.rs
+msgid "Right Super"
+msgstr "Super rechts"
+
+#: crates/core/src/keys.rs
+msgid "Right Shift"
+msgstr "Umschalt rechts"
+
+#: crates/core/src/keys.rs
+msgid "Menu"
+msgstr "Menü"
+
+#: crates/core/src/keys.rs
+msgid "Scroll Lock"
+msgstr "Rollen"
+
+#: crates/core/src/keys.rs
+msgid "Pause"
+msgstr "Pause"
+
+#: crates/core/src/keys.rs
+msgid "Insert"
+msgstr "Einfügen"
+
+#: crates/core/src/keys.rs
+msgid "F13"
+msgstr "F13"
+
+#: crates/core/src/keys.rs
+msgid "Escape"
+msgstr "Escape"
+
+#: crates/core/src/keys.rs
+msgid "Backspace"
+msgstr "Rücktaste"
+
+#: crates/core/src/keys.rs
+msgid "Tab"
+msgstr "Tab"
+
+#: crates/core/src/keys.rs
+msgid "Nothing"
+msgstr "Nichts"
+
+#: crates/core/src/keys.rs
+msgid "Ctrl"
+msgstr "Strg"
+
+#: crates/core/src/keys.rs
+msgid "Alt"
+msgstr "Alt"
+
+#: crates/core/src/keys.rs
+msgid "Shift"
+msgstr "Umschalt"
+
+#: crates/core/src/keys.rs
+msgid "Super"
+msgstr "Super"
+
+#: crates/ui/src/main.rs
+msgid "Background service"
+msgstr "Hintergrunddienst"
+
+#: crates/ui/src/main.rs
+msgid "Hyper key"
+msgstr "Hyperkey"
+
+#: crates/ui/src/main.rs
+msgid "Tapping it sends"
+msgstr "Kurz antippen sendet"
+
+#: crates/ui/src/main.rs
+msgid "Longest tap (ms)"
+msgstr "Antippen bis (ms)"
+
+#: crates/ui/src/main.rs
+msgid "Pressing it longer does not count as a tap"
+msgstr "Längeres Drücken zählt nicht mehr als Antippen"
+
+#: crates/ui/src/main.rs
+msgid "Key"
+msgstr "Taste"
+
+#: crates/ui/src/main.rs
+msgid "Holding it sends"
+msgstr "Gedrückt halten sendet"
+
+#: crates/ui/src/main.rs
+msgid "Apply"
+msgstr "Übernehmen"
+
+#: crates/ui/src/main.rs
+msgid "Disable"
+msgstr "Deaktivieren"
+
+#: crates/ui/src/main.rs
+#, rust-format
+msgid "Invalid configuration, showing defaults: {error}"
+msgstr "Konfiguration ungültig, zeige Standardwerte: {error}"
+
+#: crates/ui/src/main.rs
+msgid "hyperkey-daemon was not found"
+msgstr "hyperkey-daemon wurde nicht gefunden"
+
+#: crates/ui/src/main.rs
+msgid "Cancelled"
+msgstr "Abgebrochen"
+
+#: crates/ui/src/main.rs
+#, rust-format
+msgid "Failed: {error}"
+msgstr "Fehlgeschlagen: {error}"
+
+#: crates/ui/src/main.rs
+msgid "Active"
+msgstr "Aktiv"
+
+#: crates/ui/src/main.rs
+msgid "Error, for details run: journalctl -u hyperkey"
+msgstr "Fehler, Details: journalctl -u hyperkey"
+
+#: crates/ui/src/main.rs
+msgid "Starting…"
+msgstr "Startet …"
+
+#: crates/ui/src/main.rs
+msgid "Service not installed"
+msgstr "Dienst nicht installiert"
+
+#: crates/ui/src/main.rs
+msgid "Stopped, starts at the next boot"
+msgstr "Gestoppt, startet beim nächsten Systemstart"
+
+#: crates/ui/src/main.rs
+msgid "Off"
+msgstr "Ausgeschaltet"
+
+#: crates/ui/src/main.rs
+msgid "Enable"
+msgstr "Aktivieren"
+
+#: crates/ui/src/main.rs
+msgid "Choose at least one modifier"
+msgstr "Mindestens eine Zusatztaste auswählen"
+
+#: crates/ui/src/main.rs
+msgid "The hyper key is on"
+msgstr "Hyperkey ist aktiv"
+
+#: crates/ui/src/main.rs
+msgid "The hyper key is off"
+msgstr "Hyperkey ist ausgeschaltet"
+
+#: packaging/io.github.rockschtar.hyperkey.desktop
+msgid "Hyperkey"
+msgstr "Hyperkey"
+
+#: packaging/io.github.rockschtar.hyperkey.desktop
+msgid "Turn Caps Lock or another key into a hyper key"
+msgstr "Caps Lock oder eine andere Taste zum Hyperkey machen"
+
+#: packaging/io.github.rockschtar.hyperkey.desktop
+msgid "keyboard;hyper;caps lock;shortcut;"
+msgstr "Tastatur;Hyper;Feststelltaste;Tastenkürzel;"
+
+#: packaging/io.github.rockschtar.hyperkey.policy
+msgid "Configure the Hyperkey service"
+msgstr "Hyperkey-Dienst einrichten"
+
+#: packaging/io.github.rockschtar.hyperkey.policy
+msgid "Authentication is required to change the Hyperkey service"
+msgstr "Zum Ändern des Hyperkey-Dienstes ist eine Anmeldung erforderlich"

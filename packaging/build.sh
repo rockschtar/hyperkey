@@ -18,9 +18,21 @@ if [ "${2:-}" = --inside ]; then
     GLIBC=$(objdump -T "$BIN/hyperkey" "$BIN/hyperkey-daemon" |
         sed -n 's/.*GLIBC_\([0-9.]*\).*/\1/p' | sort -Vu | tail -1)
     export VERSION GLIBC
+
+    # Translated files, and a package entry for each language.
+    export STAGE="target/$format/stage"
+    po/compile.sh "$STAGE"
+    {
+        cat packaging/nfpm.yaml
+        while read -r lang; do
+            mo="share/locale/$lang/LC_MESSAGES/hyperkey.mo"
+            printf '  - { src: "%s", dst: "/usr/%s", file_info: { mode: 0644 } }\n' "$STAGE/$mo" "$mo"
+        done <po/LINGUAS
+    } >"$STAGE/nfpm.yaml"
+
     mkdir -p dist
     rm -f dist/*."$format"
-    exec nfpm package --config packaging/nfpm.yaml --packager "$format" --target dist/
+    exec nfpm package --config "$STAGE/nfpm.yaml" --packager "$format" --target dist/
 fi
 
 docker build -q -t "hyperkey-build-$format" -f "packaging/Dockerfile.$format" packaging

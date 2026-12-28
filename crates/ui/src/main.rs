@@ -1,7 +1,12 @@
 use adw::prelude::*;
+use gettextrs::{
+    bind_textdomain_codeset, bindtextdomain, gettext, setlocale, textdomain, LocaleCategory,
+};
 use gtk::{gio, glib};
 use hyperkey_core::{config, keys, Config};
 use std::{ffi::OsStr, path::PathBuf, rc::Rc, time::Duration};
+
+const DOMAIN: &str = "hyperkey";
 
 type Table = &'static [(&'static str, u16, &'static str)];
 
@@ -20,7 +25,8 @@ struct Ui {
 }
 
 fn combo(title: &str, table: Table, selected: &str) -> adw::ComboRow {
-    let labels: Vec<&str> = table.iter().map(|k| k.2).collect();
+    let labels: Vec<String> = table.iter().map(|k| gettext(k.2)).collect();
+    let labels: Vec<&str> = labels.iter().map(String::as_str).collect();
     let index = table.iter().position(|k| k.0 == selected).unwrap_or(0);
     adw::ComboRow::builder()
         .title(title)
@@ -53,29 +59,36 @@ impl Ui {
             Err(_) => (Config::default(), None),
         };
 
-        let status = adw::ActionRow::builder().title("Hintergrunddienst").build();
+        let status = adw::ActionRow::builder()
+            .title(gettext("Background service"))
+            .build();
         let status_group = adw::PreferencesGroup::new();
         status_group.add(&status);
 
-        let trigger = combo("Hyperkey", keys::TRIGGERS, &config.trigger);
-        let tap = combo("Kurz antippen sendet", keys::TAPS, &config.tap);
+        let trigger = combo(&gettext("Hyper key"), keys::TRIGGERS, &config.trigger);
+        let tap = combo(&gettext("Tapping it sends"), keys::TAPS, &config.tap);
         let timeout = adw::SpinRow::with_range(50.0, 1000.0, 10.0);
-        timeout.set_title("Antippen bis (ms)");
-        timeout.set_subtitle("Längeres Drücken zählt nicht mehr als Antippen");
+        timeout.set_title(&gettext("Longest tap (ms)"));
+        timeout.set_subtitle(&gettext("Pressing it longer does not count as a tap"));
         timeout.set_value(config.tap_timeout_ms as f64);
-        let key_group = adw::PreferencesGroup::builder().title("Taste").build();
+        let key_group = adw::PreferencesGroup::builder()
+            .title(gettext("Key"))
+            .build();
         key_group.add(&trigger);
         key_group.add(&tap);
         key_group.add(&timeout);
 
         let mod_group = adw::PreferencesGroup::builder()
-            .title("Gedrückt halten sendet")
+            .title(gettext("Holding it sends"))
             .build();
         let modifiers: Vec<_> = keys::MODIFIERS
             .iter()
             .map(|m| {
                 let active = config.modifiers.iter().any(|c| c == m.0);
-                let row = adw::SwitchRow::builder().title(m.2).active(active).build();
+                let row = adw::SwitchRow::builder()
+                    .title(gettext(m.2))
+                    .active(active)
+                    .build();
                 mod_group.add(&row);
                 row
             })
@@ -86,9 +99,9 @@ impl Ui {
         page.add(&key_group);
         page.add(&mod_group);
 
-        let apply = gtk::Button::with_label("Übernehmen");
+        let apply = gtk::Button::with_label(&gettext("Apply"));
         apply.add_css_class("suggested-action");
-        let remove = gtk::Button::with_label("Deaktivieren");
+        let remove = gtk::Button::with_label(&gettext("Disable"));
         let header = adw::HeaderBar::new();
         header.pack_start(&remove);
         header.pack_end(&apply);
@@ -119,9 +132,10 @@ impl Ui {
             devices: config.devices,
         });
         if let Some(problem) = problem {
-            ui.toast(&format!(
-                "Konfiguration ungültig, zeige Standardwerte: {problem}"
-            ));
+            ui.toast(
+                &gettext("Invalid configuration, showing defaults: {error}")
+                    .replace("{error}", &problem),
+            );
         }
         ui
     }
@@ -150,7 +164,7 @@ impl Ui {
     /// Runs the daemon's setup command as root; polkit asks for the password.
     async fn setup(&self, command: &str, stdin: Option<String>, done: &str) {
         let Some(daemon) = daemon_path() else {
-            self.toast("hyperkey-daemon wurde nicht gefunden");
+            self.toast(&gettext("hyperkey-daemon was not found"));
             return;
         };
         self.apply.set_sensitive(false);
@@ -169,10 +183,10 @@ impl Ui {
                 Err(e) => e.to_string(),
                 Ok(_) if process.is_successful() => done.to_string(),
                 Ok(_) if process.has_exited() && process.exit_status() == 126 => {
-                    "Abgebrochen".to_string()
+                    gettext("Cancelled")
                 }
                 Ok((_, stderr)) => {
-                    format!("Fehlgeschlagen: {}", stderr.unwrap_or_default().trim())
+                    gettext("Failed: {error}").replace("{error}", stderr.unwrap_or_default().trim())
                 }
             },
         };
@@ -186,18 +200,21 @@ impl Ui {
         let enabled = systemctl("is-enabled").await;
         let installed = !enabled.is_empty() && enabled != "not-found";
         let on = active == "active" || enabled == "enabled";
-        self.status.set_subtitle(match active.as_str() {
-            "active" => "Aktiv",
-            "failed" => "Fehler, Details: journalctl -u hyperkey",
-            "activating" => "Startet …",
-            _ if !installed => "Dienst nicht installiert",
-            _ if on => "Gestoppt, startet beim nächsten Systemstart",
-            _ => "Ausgeschaltet",
+        self.status.set_subtitle(&match active.as_str() {
+            "active" => gettext("Active"),
+            "failed" => gettext("Error, for details run: journalctl -u hyperkey"),
+            "activating" => gettext("Starting…"),
+            _ if !installed => gettext("Service not installed"),
+            _ if on => gettext("Stopped, starts at the next boot"),
+            _ => gettext("Off"),
         });
         // While a setup command runs, both buttons stay disabled.
         if self.apply.is_sensitive() {
-            self.apply
-                .set_label(if on { "Übernehmen" } else { "Aktivieren" });
+            self.apply.set_label(&if on {
+                gettext("Apply")
+            } else {
+                gettext("Enable")
+            });
             self.remove.set_sensitive(on);
         }
     }
@@ -229,18 +246,22 @@ fn activate(app: &adw::Application) {
         glib::spawn_future_local(async move {
             let config = ui.config();
             if config.modifiers.is_empty() {
-                ui.toast("Mindestens eine Zusatztaste auswählen");
+                ui.toast(&gettext("Choose at least one modifier"));
                 return;
             }
-            ui.setup("apply", Some(config.to_toml()), "Hyperkey ist aktiv")
-                .await;
+            ui.setup(
+                "apply",
+                Some(config.to_toml()),
+                &gettext("The hyper key is on"),
+            )
+            .await;
         });
     });
     let this = ui.clone();
     ui.remove.connect_clicked(move |_| {
         let ui = this.clone();
         glib::spawn_future_local(async move {
-            ui.setup("disable", None, "Hyperkey ist ausgeschaltet")
+            ui.setup("disable", None, &gettext("The hyper key is off"))
                 .await;
         });
     });
@@ -254,7 +275,26 @@ fn activate(app: &adw::Application) {
     });
 }
 
+/// Finds translations relative to the program: /usr/bin/hyperkey uses
+/// /usr/share/locale. Without a match the texts stay English.
+fn init_translations() {
+    // SAFETY: called first in main, while there is only one thread.
+    unsafe { setlocale(LocaleCategory::LcAll, "") };
+    let locale_dir = std::env::current_exe()
+        .ok()
+        .and_then(|exe| Some(exe.parent()?.parent()?.join("share/locale")));
+    if let Some(dir) = locale_dir {
+        let ready = bindtextdomain(DOMAIN, dir)
+            .and_then(|_| bind_textdomain_codeset(DOMAIN, "UTF-8"))
+            .and_then(|_| textdomain(DOMAIN));
+        if let Err(e) = ready {
+            eprintln!("cannot load translations: {e}");
+        }
+    }
+}
+
 fn main() -> glib::ExitCode {
+    init_translations();
     let app = adw::Application::builder()
         .application_id("io.github.rockschtar.hyperkey")
         .build();

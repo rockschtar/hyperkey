@@ -1,4 +1,4 @@
 # An older supported Fedora, so that the result also runs on newer ones.
 FROM fedora:44
-RUN dnf -y install cargo gcc binutils gtk4-devel libadwaita-devel && dnf clean all
+RUN dnf -y install cargo gcc binutils gtk4-devel libadwaita-devel gettext polkit-devel && dnf clean all
 COPY --from=goreleaser/nfpm:v2.43.0 /usr/bin/nfpm /usr/bin/nfpm

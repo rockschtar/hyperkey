@@ -12,38 +12,6 @@ description: |-
   Works below the desktop, with a small settings app.
 homepage: https://github.com/rockschtar/hyperkey
 license: GPL-3.0-or-later
-contents:
-  - src: ${BIN}/hyperkey
-    dst: /usr/bin/hyperkey
-    expand: true
-    file_info: { mode: 0755 }
-  - src: ${BIN}/hyperkey-daemon
-    dst: /usr/bin/hyperkey-daemon
-    expand: true
-    file_info: { mode: 0755 }
-  - src: packaging/hyperkey.service
-    dst: /usr/lib/systemd/system/hyperkey.service
-    file_info: { mode: 0644 }
-  - src: packaging/io.github.rockschtar.hyperkey.desktop
-    dst: /usr/share/applications/io.github.rockschtar.hyperkey.desktop
-    file_info: { mode: 0644 }
-  - src: packaging/io.github.rockschtar.hyperkey.svg
-    dst: /usr/share/icons/hicolor/scalable/apps/io.github.rockschtar.hyperkey.svg
-    file_info: { mode: 0644 }
-  - src: packaging/io.github.rockschtar.hyperkey.policy
-    dst: /usr/share/polkit-1/actions/io.github.rockschtar.hyperkey.policy
-    file_info: { mode: 0644 }
-  - src: README.md
-    dst: /usr/share/doc/hyperkey/README.md
-    file_info: { mode: 0644 }
-  - src: LICENSE
-    dst: /usr/share/licenses/hyperkey/LICENSE
-    packager: rpm
-    file_info: { mode: 0644 }
-  - src: LICENSE
-    dst: /usr/share/doc/hyperkey/copyright
-    packager: deb
-    file_info: { mode: 0644 }
 scripts:
   postinstall: packaging/postinstall.sh
   preremove: packaging/preremove.sh
@@ -63,3 +31,38 @@ overrides:
       - pkexec
       - systemd
       - libc6 (>= ${GLIBC})
+contents:
+  - src: ${BIN}/hyperkey
+    dst: /usr/bin/hyperkey
+    expand: true
+    file_info: { mode: 0755 }
+  - src: ${BIN}/hyperkey-daemon
+    dst: /usr/bin/hyperkey-daemon
+    expand: true
+    file_info: { mode: 0755 }
+  - src: packaging/hyperkey.service
+    dst: /usr/lib/systemd/system/hyperkey.service
+    file_info: { mode: 0644 }
+  - src: ${STAGE}/io.github.rockschtar.hyperkey.desktop
+    expand: true
+    dst: /usr/share/applications/io.github.rockschtar.hyperkey.desktop
+    file_info: { mode: 0644 }
+  - src: packaging/io.github.rockschtar.hyperkey.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/io.github.rockschtar.hyperkey.svg
+    file_info: { mode: 0644 }
+  - src: ${STAGE}/io.github.rockschtar.hyperkey.policy
+    expand: true
+    dst: /usr/share/polkit-1/actions/io.github.rockschtar.hyperkey.policy
+    file_info: { mode: 0644 }
+  - src: README.md
+    dst: /usr/share/doc/hyperkey/README.md
+    file_info: { mode: 0644 }
+  - src: LICENSE
+    dst: /usr/share/licenses/hyperkey/LICENSE
+    packager: rpm
+    file_info: { mode: 0644 }
+  - src: LICENSE
+    dst: /usr/share/doc/hyperkey/copyright
+    packager: deb
+    file_info: { mode: 0644 }
+  # build.sh appends one entry per language here.

@@ -1,0 +1,4 @@
+crates/core/src/keys.rs
+crates/ui/src/main.rs
+packaging/io.github.rockschtar.hyperkey.desktop
+packaging/io.github.rockschtar.hyperkey.policy
