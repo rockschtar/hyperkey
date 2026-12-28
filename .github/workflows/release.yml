@@ -66,3 +66,15 @@ jobs:
           GH_REPO: ${{ github.repository }}
           NOTES: ${{ needs.version.outputs.notes }}
         run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "$GITHUB_REF_NAME" --notes "$NOTES"
+
+  copr:
+    name: Start the COPR build
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Call the COPR webhook
+        env:
+          # https://copr.fedorainfracloud.org/webhooks/custom/ID/UUID/hyperkey/
+          COPR_WEBHOOK_URL: ${{ secrets.COPR_WEBHOOK_URL }}
+        run: curl --fail-with-body --silent --show-error -X POST "$COPR_WEBHOOK_URL"
