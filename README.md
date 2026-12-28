@@ -79,7 +79,9 @@ and commit both. Then push a matching tag:
     git tag 0.2.0
     git push origin 0.2.0
 
-GitHub Actions runs all checks and publishes the packages with checksums. To
+GitHub Actions runs all checks and publishes the packages with checksums. The
+release notes come from the commit messages, which must follow
+[Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/). To
 verify where a downloaded package was built:
 
     gh attestation verify hyperkey-*.rpm --repo rockschtar/hyperkey

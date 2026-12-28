@@ -10,13 +10,16 @@ permissions:
 
 jobs:
   version:
-    name: Check version
+    name: Check version and write notes
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    outputs:
+      notes: ${{ steps.notes.outputs.content }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0 # the notes need all commits and tags
       - name: Tag must match the version in Cargo.toml
         run: |
           version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)
@@ -24,6 +27,11 @@ jobs:
             echo "::error::Tag $GITHUB_REF_NAME does not match version $version in Cargo.toml"
             exit 1
           fi
+      - name: Write release notes from the commits
+        id: notes
+        uses: orhun/git-cliff-action@a9a95522b26fe6403f7bb24031f21fb573d0f5ff # v4.9.1
+        with:
+          args: --current --strip all
 
   ci:
     name: CI
@@ -32,7 +40,7 @@ jobs:
 
   publish:
     name: Publish
-    needs: ci
+    needs: [version, ci]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -56,4 +64,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --generate-notes
+          NOTES: ${{ needs.version.outputs.notes }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "$GITHUB_REF_NAME" --notes "$NOTES"
