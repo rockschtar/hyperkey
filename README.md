@@ -14,8 +14,10 @@ The app's interface is currently in German only.
 
 ## Install
 
-Packages for x86-64, for Fedora 44 and later, and Ubuntu 24.04 or Debian 13 and
-later:
+Download the package from the
+[latest release](https://github.com/rockschtar/hyperkey/releases/latest). There
+are packages for x86-64, for Fedora 44 and later, and Ubuntu 24.04 or Debian 13
+and later:
 
     sudo dnf install ./hyperkey-*.rpm
     sudo apt install ./hyperkey_*.deb
@@ -53,6 +55,19 @@ running. This gives the keyboard back after 20 seconds:
 - `crates/daemon`: reads `/dev/input`, writes to `/dev/uinput`, runs as root
 - `crates/ui`: GTK4/libadwaita app, runs without root
 - `packaging`: service, menu entry, polkit policy and package builds
+
+## Release
+
+Set the new version in `Cargo.toml`, run `cargo check` to update `Cargo.lock`,
+and commit both. Then push a matching tag:
+
+    git tag v0.2.0
+    git push origin v0.2.0
+
+GitHub Actions runs all checks and publishes the packages with checksums. To
+verify where a downloaded package was built:
+
+    gh attestation verify hyperkey-*.rpm --repo rockschtar/hyperkey
 
 ## Troubleshooting
 
