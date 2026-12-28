@@ -1,0 +1,13 @@
+[Unit]
+Description=Hyperkey keyboard remapper
+Documentation=https://github.com/rockschtar/hyperkey
+
+[Service]
+ExecStart=/usr/bin/hyperkey-daemon run
+Restart=on-failure
+RestartSec=2
+ProtectSystem=strict
+ProtectHome=yes
+
+[Install]
+WantedBy=multi-user.target

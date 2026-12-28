@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>Hyperkey</vendor>
+  <vendor_url>https://github.com/rockschtar/hyperkey</vendor_url>
+  <!-- Always asks for an administrator: the daemon sees every key press. -->
+  <action id="io.github.rockschtar.hyperkey.configure">
+    <description>Configure the Hyperkey service</description>
+    <description xml:lang="de">Hyperkey-Dienst einrichten</description>
+    <message>Authentication is required to change the Hyperkey service</message>
+    <message xml:lang="de">Zum Ändern des Hyperkey-Dienstes ist eine Anmeldung erforderlich</message>
+    <icon_name>io.github.rockschtar.hyperkey</icon_name>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/hyperkey-daemon</annotate>
+  </action>
+</policyconfig>

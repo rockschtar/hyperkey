@@ -1,0 +1,65 @@
+# Used by packaging/build.sh, which sets the variables.
+name: hyperkey
+arch: amd64
+platform: linux
+version: ${VERSION}
+release: "1"
+section: utils
+maintainer: rockschtar <87191+rockschtar@users.noreply.github.com>
+description: |-
+  Hyper key for Linux
+  Hold Caps Lock (or another key) for Ctrl+Alt+Shift+Super, tap it for Escape.
+  Works below the desktop, with a small settings app.
+homepage: https://github.com/rockschtar/hyperkey
+license: GPL-3.0-or-later
+contents:
+  - src: ${BIN}/hyperkey
+    dst: /usr/bin/hyperkey
+    expand: true
+    file_info: { mode: 0755 }
+  - src: ${BIN}/hyperkey-daemon
+    dst: /usr/bin/hyperkey-daemon
+    expand: true
+    file_info: { mode: 0755 }
+  - src: packaging/hyperkey.service
+    dst: /usr/lib/systemd/system/hyperkey.service
+    file_info: { mode: 0644 }
+  - src: packaging/io.github.rockschtar.hyperkey.desktop
+    dst: /usr/share/applications/io.github.rockschtar.hyperkey.desktop
+    file_info: { mode: 0644 }
+  - src: packaging/io.github.rockschtar.hyperkey.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/io.github.rockschtar.hyperkey.svg
+    file_info: { mode: 0644 }
+  - src: packaging/io.github.rockschtar.hyperkey.policy
+    dst: /usr/share/polkit-1/actions/io.github.rockschtar.hyperkey.policy
+    file_info: { mode: 0644 }
+  - src: README.md
+    dst: /usr/share/doc/hyperkey/README.md
+    file_info: { mode: 0644 }
+  - src: LICENSE
+    dst: /usr/share/licenses/hyperkey/LICENSE
+    packager: rpm
+    file_info: { mode: 0644 }
+  - src: LICENSE
+    dst: /usr/share/doc/hyperkey/copyright
+    packager: deb
+    file_info: { mode: 0644 }
+scripts:
+  postinstall: packaging/postinstall.sh
+  preremove: packaging/preremove.sh
+  postremove: packaging/postremove.sh
+overrides:
+  rpm:
+    depends:
+      - gtk4
+      - libadwaita >= 1.4
+      - /usr/bin/pkexec
+      - systemd
+      - libc.so.6(GLIBC_${GLIBC})(64bit)
+  deb:
+    depends:
+      - libgtk-4-1
+      - libadwaita-1-0 (>= 1.4)
+      - pkexec
+      - systemd
+      - libc6 (>= ${GLIBC})

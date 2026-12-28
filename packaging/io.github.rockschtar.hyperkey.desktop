@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Hyperkey
+Comment=Turn Caps Lock or another key into a hyper key
+Comment[de]=Caps Lock oder eine andere Taste zum Hyperkey machen
+Exec=hyperkey
+Icon=io.github.rockschtar.hyperkey
+Categories=Settings;HardwareSettings;
+Keywords=keyboard;hyper;caps lock;shortcut;
+Keywords[de]=Tastatur;Hyper;Feststelltaste;Tastenkürzel;

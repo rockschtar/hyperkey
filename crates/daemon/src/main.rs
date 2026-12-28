@@ -10,10 +10,10 @@ const USAGE: &str = "Usage:
       after that time. Ctrl+Space+Escape quits at any moment.
   hyperkey-daemon devices
       List input devices and show which ones would be used.
-  hyperkey-daemon install
-      Read a configuration from stdin, install and (re)start the service.
-  hyperkey-daemon uninstall
-      Stop and remove the service. The configuration is kept.";
+  hyperkey-daemon apply
+      Read a configuration from stdin, save it, enable and restart the service.
+  hyperkey-daemon disable
+      Stop the service and do not start it at boot. The configuration is kept.";
 
 fn load(path: Option<&str>) -> Result<Config, String> {
     match std::fs::read_to_string(path.unwrap_or(config::PATH)) {
@@ -49,8 +49,8 @@ fn run(args: &[String]) -> Result<(), String> {
             input::list(&load(None)?);
             Ok(())
         }
-        "install" => setup::install(),
-        "uninstall" => setup::uninstall(),
+        "apply" => setup::apply(),
+        "disable" => setup::disable(),
         _ => Err(USAGE.into()),
     }
 }

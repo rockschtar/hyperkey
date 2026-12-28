@@ -1,58 +1,75 @@
 # Hyperkey
 
-Macht unter Linux eine Taste (Standard: Caps Lock) zum Hyperkey:
+[![CI](https://github.com/rockschtar/hyperkey/actions/workflows/ci.yml/badge.svg)](https://github.com/rockschtar/hyperkey/actions/workflows/ci.yml)
 
-- **gedrückt halten** + Taste: Strg+Alt+Umschalt+Super + Taste
-- **kurz antippen**: Escape
+Turns a key (Caps Lock by default) into a hyper key on Linux:
 
-Arbeitet unterhalb des Desktops und sollte daher unter Wayland, X11 und in der
-Textkonsole funktionieren.
+- **hold it** and press another key: Ctrl+Alt+Shift+Super + that key
+- **tap it**: Escape
 
-## Bauen (Fedora)
+It works below the desktop. Tested on GNOME with Wayland, but it should also
+work with X11, other desktops and the text console.
+
+The app's interface is currently in German only.
+
+## Install
+
+Packages for x86-64, for Fedora 44 and later, and Ubuntu 24.04 or Debian 13 and
+later:
+
+    sudo dnf install ./hyperkey-*.rpm
+    sudo apt install ./hyperkey_*.deb
+
+Then start **Hyperkey** from the app menu, choose a key and click “Aktivieren”
+(enable). Your keyboard is not changed before that.
+
+**Emergency exit, at any time:** Left Ctrl + Space + Escape stops the service.
+“Übernehmen” (apply) in the app starts it again, and so does a reboot.
+
+## Build the packages
+
+Only needs Docker. The result is in `dist/`:
+
+    packaging/build.sh rpm
+    packaging/build.sh deb
+
+To test installing and removing them in a clean container:
+
+    packaging/test.sh rpm fedora:44
+    packaging/test.sh deb ubuntu:24.04
+
+## Develop
 
     sudo dnf install cargo gtk4-devel libadwaita-devel
+    cargo test
     cargo build --release
 
-## Erst testen
-
-Welche Geräte werden verwendet? Die eigene Tastatur muss mit `use` erscheinen:
-
-    sudo ./target/release/hyperkey-daemon devices
-
-Gibt die Tastatur nach 20 Sekunden garantiert wieder frei:
+To try the daemon without installing it, stop the service first if it is
+running. This gives the keyboard back after 20 seconds:
 
     sudo ./target/release/hyperkey-daemon run --timeout 20
 
-**Notausstieg, jederzeit:** Strg links + Leertaste + Escape.
+- `crates/core`: configuration and key logic, no hardware access, with tests
+- `crates/daemon`: reads `/dev/input`, writes to `/dev/uinput`, runs as root
+- `crates/ui`: GTK4/libadwaita app, runs without root
+- `packaging`: service, menu entry, polkit policy and package builds
 
-## Einrichten
-
-    ./target/release/hyperkey
-
-Taste wählen und auf „Einrichten“ klicken. Das installiert beide Programme nach
-`/usr/local/bin`, den Dienst `hyperkey.service` und einen Eintrag im App-Menü.
-„Entfernen“ macht das rückgängig, nur `/etc/hyperkey/config.toml` bleibt.
-
-Nach dem Notausstieg läuft der Dienst erst nach einem Neustart oder nach
-„Übernehmen“ wieder.
-
-## Aufbau
-
-- `crates/core`: Konfiguration und Tastenlogik, ohne Hardwarezugriff, mit Tests
-- `crates/daemon`: liest `/dev/input`, schreibt über `/dev/uinput`, läuft als root
-- `crates/ui`: GTK4/libadwaita-Oberfläche, läuft ohne root
-
-## Fehlersuche
+## Troubleshooting
 
 - `journalctl -u hyperkey`
-- Tastatur schon beim Anmelden unbrauchbar: im GRUB-Menü an die Kernelzeile
-  `systemd.mask=hyperkey.service` anhängen, dann „Entfernen“.
-- `sudo hyperkey-daemon devices` zeigt, welche Geräte verwendet werden. Geräte
-  mit Mausachsen werden übersprungen. Fehlt eine Tastatur, ihren exakten Namen
-  (und den aller anderen gewünschten Tastaturen) in `/etc/hyperkey/config.toml`
-  unter `devices = ["…"]` eintragen.
+- Keyboard unusable at the login screen: in the GRUB menu, append
+  `systemd.mask=hyperkey.service` to the kernel command line, then click
+  “Deaktivieren” (disable) in the app.
+- `sudo hyperkey-daemon devices` shows which devices are used. Devices with
+  mouse axes are skipped. If a keyboard is missing, add its exact name, and the
+  names of all other keyboards you want to use, to `devices = ["…"]` in
+  `/etc/hyperkey/config.toml`.
 
-## Bekannte Grenzen
+## Known limits
 
-Hyperkey + Mausklick geht nicht: Die Zusatztasten werden erst mit der nächsten
-Taste gesendet, damit GNOME beim bloßen Halten nicht die Übersicht öffnet.
+Hyper key + mouse click does not work: the modifiers are only sent together with
+the next key, so that GNOME does not open the overview when you just hold the key.
+
+## License
+
+GPL-3.0-or-later, see [LICENSE](LICENSE).

@@ -38,7 +38,7 @@ fn daemon_path() -> Option<PathBuf> {
     let sibling = std::env::current_exe()
         .ok()?
         .with_file_name("hyperkey-daemon");
-    [sibling, PathBuf::from("/usr/local/bin/hyperkey-daemon")]
+    [sibling, PathBuf::from("/usr/bin/hyperkey-daemon")]
         .into_iter()
         .find(|p| p.exists())
 }
@@ -88,7 +88,7 @@ impl Ui {
 
         let apply = gtk::Button::with_label("Übernehmen");
         apply.add_css_class("suggested-action");
-        let remove = gtk::Button::with_label("Entfernen");
+        let remove = gtk::Button::with_label("Deaktivieren");
         let header = adw::HeaderBar::new();
         header.pack_start(&remove);
         header.pack_end(&apply);
@@ -182,31 +182,37 @@ impl Ui {
     }
 
     async fn refresh(&self) {
-        let argv = ["systemctl", "is-active", "hyperkey.service"].map(OsStr::new);
-        let flags = gio::SubprocessFlags::STDOUT_PIPE | gio::SubprocessFlags::STDERR_SILENCE;
-        let mut state = String::new();
-        if let Ok(process) = gio::Subprocess::newv(&argv, flags) {
-            if let Ok((Some(out), _)) = process.communicate_utf8_future(None).await {
-                state = out.trim().to_string();
-            }
-        }
-        let installed = std::path::Path::new("/etc/systemd/system/hyperkey.service").exists();
-        self.status.set_subtitle(match (state.as_str(), installed) {
-            ("active", _) => "Aktiv",
-            ("failed", _) => "Fehler, Details: journalctl -u hyperkey",
-            ("activating", _) => "Startet …",
-            (_, true) => "Eingerichtet, aber gestoppt",
-            (_, false) => "Nicht eingerichtet",
+        let active = systemctl("is-active").await;
+        let enabled = systemctl("is-enabled").await;
+        let installed = !enabled.is_empty() && enabled != "not-found";
+        let on = active == "active" || enabled == "enabled";
+        self.status.set_subtitle(match active.as_str() {
+            "active" => "Aktiv",
+            "failed" => "Fehler, Details: journalctl -u hyperkey",
+            "activating" => "Startet …",
+            _ if !installed => "Dienst nicht installiert",
+            _ if on => "Gestoppt, startet beim nächsten Systemstart",
+            _ => "Ausgeschaltet",
         });
         // While a setup command runs, both buttons stay disabled.
         if self.apply.is_sensitive() {
-            self.apply.set_label(if installed {
-                "Übernehmen"
-            } else {
-                "Einrichten"
-            });
-            self.remove.set_sensitive(installed);
+            self.apply
+                .set_label(if on { "Übernehmen" } else { "Aktivieren" });
+            self.remove.set_sensitive(on);
         }
+    }
+}
+
+/// Asks for the state of the service, which needs no privileges.
+async fn systemctl(query: &str) -> String {
+    let argv = ["systemctl", query, "hyperkey.service"].map(OsStr::new);
+    let flags = gio::SubprocessFlags::STDOUT_PIPE | gio::SubprocessFlags::STDERR_SILENCE;
+    let Ok(process) = gio::Subprocess::newv(&argv, flags) else {
+        return String::new();
+    };
+    match process.communicate_utf8_future(None).await {
+        Ok((Some(out), _)) => out.trim().to_string(),
+        _ => String::new(),
     }
 }
 
@@ -226,7 +232,7 @@ fn activate(app: &adw::Application) {
                 ui.toast("Mindestens eine Zusatztaste auswählen");
                 return;
             }
-            ui.setup("install", Some(config.to_toml()), "Hyperkey ist aktiv")
+            ui.setup("apply", Some(config.to_toml()), "Hyperkey ist aktiv")
                 .await;
         });
     });
@@ -234,7 +240,8 @@ fn activate(app: &adw::Application) {
     ui.remove.connect_clicked(move |_| {
         let ui = this.clone();
         glib::spawn_future_local(async move {
-            ui.setup("uninstall", None, "Hyperkey wurde entfernt").await;
+            ui.setup("disable", None, "Hyperkey ist ausgeschaltet")
+                .await;
         });
     });
 
@@ -249,7 +256,7 @@ fn activate(app: &adw::Application) {
 
 fn main() -> glib::ExitCode {
     let app = adw::Application::builder()
-        .application_id("io.github.hyperkey")
+        .application_id("io.github.rockschtar.hyperkey")
         .build();
     app.connect_activate(activate);
     app.run()
